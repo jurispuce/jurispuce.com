@@ -1,7 +1,7 @@
 ---
 title: "Who Is Actually Processing Your Data at the End of the Day?"
 date: 2026-12-02T09:00:00+02:00
-draft: true
+draft: false
 description: "A customer asked who really processes their data. I built a small no-cloud tool that strips personal data on your own computer, and learned why building it was the cheap part."
 featured: false
 upcoming: false
