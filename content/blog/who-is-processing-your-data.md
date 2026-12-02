@@ -18,7 +18,7 @@ categories: ["security"]
 
 Some time ago, in the middle of an otherwise ordinary customer meeting, I got a question I did not enjoy. They wanted to know whether we were sending any personal data out to cloud providers. And then, because that was too easy to answer with a nod, they wanted it spelled out: who might actually be processing their data at the end of the day?
 
-[JURIS: what did you answer in the room, and what was the document or data they were worried about? One or two sentences.]
+My answer in the room was to explain the difference between AI risk and GDPR risk. It is the right distinction, and I will come back to it. But an explanation is not the same as being able to say: for this step, nobody.
 
 It is a fair question, and a slightly annoying one, because the honest answer is always longer than the person asking would like. It has names of companies in it. Some of those companies have their own list of companies.
 
@@ -52,7 +52,7 @@ And the part that answers the customer's question: the page tells the browser to
 
 ## Building it was the cheap part
 
-Here is the uncomfortable arithmetic. The first working version took very little time. [JURIS: how little? An evening, a weekend?] Then came the usual tail of fine-tuning and making it nicer, which took longer than the building, as it always does.
+Here is the uncomfortable arithmetic. The build took me about one to two hours in total. Not days. Hours. Then came the usual tail of fine-tuning and making it nicer.
 
 A few years ago this would have been a product somebody sold. Now it is something one person makes because one customer asked one question. I think that is wonderful, and I also think it creates a new kind of waste.
 
