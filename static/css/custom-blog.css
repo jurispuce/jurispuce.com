@@ -142,3 +142,21 @@
 .post-content blockquote li {
     margin-bottom: 0.5rem;
 }
+
+/* RSS link under the Resources & Events heading */
+.blog-feed-link {
+    margin: 0.5rem 0 1.25rem;
+    font-size: 0.9rem;
+}
+.blog-feed-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: inherit;
+    opacity: 0.8;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.blog-feed-link a:hover {
+    opacity: 1;
+}

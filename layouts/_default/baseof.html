@@ -38,6 +38,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     <meta name="description" content="{{ .Description }}">
+    <!-- RSS feed of Resources & Events, so feed readers can discover it from any page -->
+    {{ with .Site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}: Resources &amp; Events" href="{{ .Permalink }}">{{ end }}{{ end }}
     <!-- Favicon -->
     <link rel="icon" href="/images/favicon-jp.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/images/favicon-jp.svg">
