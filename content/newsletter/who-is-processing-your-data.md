@@ -3,17 +3,13 @@ title: "Who Is Actually Processing Your Data at the End of the Day?"
 date: 2026-12-02T09:00:00+02:00
 draft: false
 description: "A customer asked who really processes their data. I built a small no-cloud tool that strips personal data on your own computer, and learned why building it was the cheap part."
-featured: false
-upcoming: false
-eventDate: 2026-12-02T09:00:00+02:00
+language: "en"
 thumbnail: "/images/blog/who-is-processing-your-data-visual-1-two-questions.png"
+linkedinUrl: "https://www.linkedin.com/pulse/who-actually-processing-your-data-end-day-juris-puce-ze90e"
 externalLink: "https://friendlyflare.com/resources/pii-anonymizer/"
-videoEmbed: ""
-ctaButton: true
-ctaText: "Subscribe to my LinkedIn newsletter"
-ctaLink: "https://www.linkedin.com/newsletters/become-better-ai-cybersec-7310993646709825537"
+externalText: "Try the anonymiser"
+aliases: ["/blog/who-is-processing-your-data/"]
 tags: ["privacy", "personal data", "AI", "GDPR", "anonymisation", "tools"]
-categories: ["security"]
 ---
 
 Some time ago, in the middle of an otherwise ordinary customer meeting, I got a question I did not enjoy. They wanted to know whether we were sending any personal data out to cloud providers. And then, because that was too easy to answer with a nod, they wanted it spelled out: who might actually be processing their data at the end of the day?

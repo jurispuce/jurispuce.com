@@ -1,0 +1,20 @@
+{{/* Email sign-up for the newsletter. Posts to the newsletter-subscribe Netlify function. */}}
+<section class="nl-subscribe" aria-labelledby="nl-subscribe-title">
+  <h2 id="nl-subscribe-title">Get new editions by email</h2>
+  <p>No LinkedIn account needed. I will send one short email when a new edition goes up, and nothing else. You can unsubscribe from any email.</p>
+  <form class="nl-form" data-newsletter-form novalidate>
+    <label for="nl-email-{{ .id }}">Email address</label>
+    <input id="nl-email-{{ .id }}" name="email" type="email" autocomplete="email" required>
+    <fieldset>
+      <legend>Which editions?</legend>
+      <label><input type="radio" name="lang" value="all" checked> All editions</label>
+      <label><input type="radio" name="lang" value="en"> English only</label>
+      <label><input type="radio" name="lang" value="lv"> Latvian only (latviski)</label>
+    </fieldset>
+    {{/* Honeypot: people never see or fill this; bots often do. */}}
+    <div class="nl-hp" aria-hidden="true"><label>Leave empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <button type="submit">Subscribe</button>
+    <p class="nl-status" role="status" aria-live="polite"></p>
+    <p class="nl-fineprint">I will email you a link to confirm. Your address is used only for this newsletter; see the <a href="/privacy-policy/">privacy policy</a>.</p>
+  </form>
+</section>

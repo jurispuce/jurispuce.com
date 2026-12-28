@@ -1,0 +1,28 @@
+{{ define "main" }}
+<link rel="stylesheet" href="/css/custom-blog.css">
+<link rel="stylesheet" href="/css/newsletter.css">
+<article class="blog-post"{{ with .Params.language }} lang="{{ . }}"{{ end }}>
+  <div class="container">
+    <header class="post-header">
+      <p class="nl-kicker"><a href="/newsletter/">Become better @ AI&amp;Cybersec</a></p>
+      <h1>{{ .Title }}</h1>
+      <div class="post-meta">
+        <span class="post-date">Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></span>
+        {{ with .Params.linkedinUrl }}<span>· <a href="{{ . }}" rel="noopener">Comment on LinkedIn</a></span>{{ end }}
+      </div>
+    </header>
+    {{ with .Params.thumbnail }}<div class="post-featured-image"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end }}
+    <div class="post-content">{{ .Content }}</div>
+    {{ with .Params.externalLink }}
+    <div class="external-link-container"><a href="{{ . }}" class="external-link-button" target="_blank" rel="noopener">{{ $.Params.externalText | default "View external resource" }}</a></div>
+    {{ end }}
+    {{ partial "newsletter-subscribe.html" (dict "id" "single") }}
+    <nav class="nl-prevnext" aria-label="Other editions">
+      {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+      {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+    </nav>
+    <p><a href="/newsletter/" class="back-to-blog">← All editions</a></p>
+  </div>
+</article>
+<script src="/js/newsletter.js" defer></script>
+{{ end }}

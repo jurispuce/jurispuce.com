@@ -1,0 +1,28 @@
+{{ define "main" }}
+<link rel="stylesheet" href="/css/newsletter.css">
+<section class="nl-header">
+  <div class="container">
+    <p class="nl-kicker">Newsletter · published every two weeks</p>
+    <h1>{{ .Title }}</h1>
+    <p class="nl-lede">{{ .Description }}</p>
+    <p class="nl-also">Also on <a href="https://www.linkedin.com/newsletters/become-better-ai-cybersec-7310993646709825537/" rel="noopener">LinkedIn</a>{{ with .OutputFormats.Get "rss" }} · <a href="{{ .RelPermalink }}" type="application/rss+xml">RSS</a>{{ end }}</p>
+  </div>
+</section>
+<div class="container nl-layout">
+  <ol class="nl-list" reversed>
+    {{ range .Pages.ByDate.Reverse }}
+    {{ $p := . }}
+    <li class="nl-item">
+      {{ with .Params.thumbnail }}<a href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true" class="nl-thumb"><img src="{{ . }}" alt="" loading="lazy"></a>{{ end }}
+      <div>
+        <p class="nl-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ if eq .Params.language "lv" }} · <span lang="lv">latviski</span>{{ end }}</p>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p>{{ .Description }}</p>
+      </div>
+    </li>
+    {{ end }}
+  </ol>
+  <aside>{{ partial "newsletter-subscribe.html" (dict "id" "list") }}</aside>
+</div>
+<script src="/js/newsletter.js" defer></script>
+{{ end }}

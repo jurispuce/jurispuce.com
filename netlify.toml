@@ -20,3 +20,8 @@
   port = 8888
   publish = "public"
   autoLaunch = false
+
+# Newsletter sign-up, confirm and unsubscribe (see NEWSLETTER.md).
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

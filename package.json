@@ -5,7 +5,8 @@
   "scripts": {
     "upload-course": "node scripts/upload-course.js",
     "send-email": "node scripts/send-course-email.js",
-    "grant-access": "node scripts/grant-course-access.js"
+    "grant-access": "node scripts/grant-course-access.js",
+    "newsletter-notify": "node scripts/newsletter-notify.js"
   },
   "engines": {
     "node": ">=18"

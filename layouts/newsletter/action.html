@@ -1,0 +1,17 @@
+{{ define "main" }}
+<link rel="stylesheet" href="/css/newsletter.css">
+<section class="container nl-action" data-newsletter-action="{{ .Params.action }}">
+  <h1>{{ .Title }}</h1>
+  {{ if eq .Params.action "confirm" }}
+  <p data-state="ready">One click to finish. Confirm, and I will email you when a new edition goes up.</p>
+  <button type="button" data-state="ready">Confirm my subscription</button>
+  <p data-state="done" hidden>You are subscribed. Thank you. Meanwhile, <a href="/newsletter/">read past editions</a>.</p>
+  {{ else }}
+  <p data-state="ready">Stop all newsletter emails to this address?</p>
+  <button type="button" data-state="ready">Unsubscribe</button>
+  <p data-state="done" hidden>Done. You will get no more newsletter emails. Changed your mind? <a href="/newsletter/">Subscribe again</a>.</p>
+  {{ end }}
+  <p data-state="error" hidden role="alert">This link has expired or was already used. <a href="/newsletter/">Back to the newsletter</a>.</p>
+</section>
+<script src="/js/newsletter.js" defer></script>
+{{ end }}
