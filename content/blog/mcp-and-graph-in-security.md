@@ -22,7 +22,7 @@ Ever had that moment during a security incident when your colleague asks where a
 
 ## My Security Tool Addiction Support Group
 
-Hi, my name is [Your Name], and I have too many security tools. *[This is where you all say "Hi" back]*
+Hi, my name is Juris Puce, and I have too many security tools. *[This is where you all say "Hi" back]*
 
 Last month, I found myself explaining to our CFO why we need yet another security platform while simultaneously trying to remember my login credentials for the previous three we purchased. It was about as graceful as my attempt at paddleboarding last summer—lots of flailing, unexpected splashing, and eventually just accepting that I was going down with dignity.
 
