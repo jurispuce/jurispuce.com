@@ -1,0 +1,34 @@
+# Mirrors GitHub main to GitLab, which Netlify builds jurispuce.com from.
+# Needs a repository secret GITLAB_TOKEN: a GitLab personal or project access
+# token with write_repository on juris.puce/jurispuceweb.
+# Never force-pushes: if someone commits directly on GitLab, this run fails
+# until GitLab's main is merged back into GitHub's main.
+name: Mirror main to GitLab
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-to-gitlab
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Push main to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          if [ -z "$GITLAB_TOKEN" ]; then
+            echo "::error::GITLAB_TOKEN secret is not set"; exit 1
+          fi
+          git push "https://oauth2:${GITLAB_TOKEN}@gitlab.com/juris.puce/jurispuceweb.git" HEAD:refs/heads/main
