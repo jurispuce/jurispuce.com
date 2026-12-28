@@ -177,6 +177,13 @@
   .gap h4{font-family:var(--fh);font-weight:600;font-size:17px;margin-bottom:6px}
   .gap p{font-size:12.5px;color:var(--body)}
   .gap .who{margin-top:10px;font-family:var(--fm);font-size:10.5px;color:var(--action);letter-spacing:.04em}
+  .gap.duty{border-left-color:var(--petrol)}
+  .ladder.blue li::before{color:var(--petrol);background:#E3EDEB;border-color:#C4D8D4}
+  .qs{margin:6px 0 0 0}
+  .qs li{list-style:none;font-size:12.5px;color:var(--body);padding:8px 0 8px 26px;position:relative;border-bottom:1px dashed var(--line)}
+  .qs li:last-child{border-bottom:none}
+  .qs li::before{content:"→";position:absolute;left:2px;color:var(--spark);font-weight:700}
+  .qs b{color:var(--ink)}
 
   footer{margin-top:56px;padding:26px 0 40px;border-top:1px solid var(--line);
     display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
@@ -200,28 +207,144 @@
 <header>
   <div class="wrap">
     <div class="lockup"><span class="a">spark</span><span class="b">urity</span></div>
-    <div class="eyebrow">Sparkurity Method · Organisational Design · v0.2</div>
-    <h1>The Security Organisational Model, mapped to the ENISA ECSF</h1>
-    <p class="sub">Every organisation needs every <b>capability</b> — what varies is the <b>staffing pattern</b>. An organisational structure with reporting lines and interfaces, nineteen capabilities across four layers anchored to the twelve ECSF role profiles, an internal offensive security function, and the places where the ECSF runs out. Click any numbered chip or link to navigate; click cards to expand.</p>
+    <div class="eyebrow">Sparkurity Method · Management Guide · v0.3</div>
+    <h1>Governing cybersecurity: a plain-language guide for management bodies</h1>
+    <p class="sub">Cybersecurity stopped being an IT topic the day the law made it a <b>management duty</b>. This guide assumes no prior security knowledge. It explains why this now sits on your desk, translates the essential terms into plain language, walks through what NIS2 and similar regulations require of you personally, and then gives you the target: a complete <b>organisational model</b> you can hold your organisation against. Click any card or numbered chip to expand and navigate.</p>
   </div>
 </header>
 
 <nav><div class="wrap">
-  <a href="#orgchart">Organisational structure</a>
-  <a href="#capmap">Capability map</a>
+  <a href="#why">Why this matters</a>
+  <a href="#plain">Plain language</a>
+  <a href="#duties">Your NIS2 duties</a>
+  <a href="#roadmap">The journey</a>
+  <a href="#orgchart">Structure</a>
+  <a href="#capmap">Capabilities</a>
   <a href="#redteam">Offensive security</a>
   <a href="#profiles">ECSF profiles</a>
-  <a href="#sourcing">Sourcing matrix</a>
+  <a href="#sourcing">Sourcing</a>
   <a href="#gaps">ECSF gaps</a>
+  <a href="#board">Board agenda</a>
 </div></nav>
 
 <div class="wrap">
+
+<!-- ═══════════ WHY THIS MATTERS ═══════════ -->
+<section id="why">
+  <div class="kicker">Start here</div>
+  <h2>Why this document exists — and why it is addressed to you</h2>
+  <p class="lede">You already govern financial risk without being an accountant, and legal risk without being a lawyer. Cybersecurity is the same discipline applied to a newer asset: the information and systems your business runs on. What changed recently is that European law — NIS2 for most sectors, DORA for finance — stopped treating this as something you may delegate entirely, and made the management body itself accountable.</p>
+  <div class="orgnote">
+    <div class="onote"><b>It is personal now</b>Under NIS2 Art. 20 the management body must <em>approve</em> the organisation's cybersecurity risk measures and <em>oversee</em> their implementation — and can be held liable for infringements. Members must follow cybersecurity training. For essential entities, supervisors can go as far as temporarily banning individuals from managerial functions. Delegating the work is fine and expected; delegating the accountability is not possible.</div>
+    <div class="onote"><b>The fines are real, but they are the floor</b>NIS2 sets maximum fines of at least €10&nbsp;million or 2% of global turnover for essential entities (€7&nbsp;million or 1.4% for important entities). The larger exposure is usually operational: days of downtime, lost customer trust, contractual penalties, and the cost of rebuilding under pressure. Regulation is the reason this lands on your agenda; business survival is the reason it stays there.</div>
+    <div class="onote"><b>What this guide gives you</b>A path, not a lecture. First the <a href="#plain">vocabulary in plain terms</a>, then <a href="#duties">your concrete legal duties</a>, then <a href="#roadmap">the process</a>, and finally the destination: an <a href="#orgchart">organisational model</a> showing every capability a well-governed organisation has, who carries it, and <a href="#sourcing">what you can buy instead of hire</a>. You do not need to read the technical sections — you need to know they exist and who answers for them.</div>
+  </div>
+</section>
+
+<!-- ═══════════ PLAIN LANGUAGE ═══════════ -->
+<section id="plain">
+  <div class="kicker">Foundations</div>
+  <h2>Security in plain language</h2>
+  <p class="lede">One mental model carries you through everything that follows. Your organisation runs on information and on the systems that process it. Security is managing three ways they can fail you: someone sees what they shouldn't (<b>confidentiality</b> — a leaked customer database), someone changes what they shouldn't (<b>integrity</b> — a manipulated invoice or payment), or things stop working when you need them (<b>availability</b> — ransomware locking your operations). Everything in this guide — every role, team and requirement — exists to reduce the likelihood or the damage of those three failures. Click any term below for its plain-language meaning.</p>
+  <div class="legend">
+    <details class="lg" id="g-infosec"><summary><span class="chip gov">A</span>Information security vs cybersecurity vs IT</summary>
+      <div class="cbody"><p>IT keeps systems running. Cybersecurity protects digital systems and data from attack and failure. Information security is the umbrella: it also covers paper, conversations and people. In practice the terms blur; what matters is that this is <b>risk management</b>, not a subdepartment of IT — which is why the <a href="#cap-ciso">CISO</a> should not report to the <a href="#orgchart">CIO</a>, any more than your auditor should report to your CFO.</p></div></details>
+    <details class="lg" id="g-risk"><summary><span class="chip gov">B</span>Risk and risk appetite</summary>
+      <div class="cbody"><p>Risk is the combination of how likely something bad is and how much it would hurt. Risk appetite is the amount of risk you knowingly accept to keep the business economical — like choosing an insurance deductible. Nobody can make risk zero; your job is to decide, on record, how much is acceptable. Approving the risk appetite and accepting large residual risks are <a href="#cap-board">decisions only the management body can make</a>.</p></div></details>
+    <details class="lg" id="g-control"><summary><span class="chip gov">C</span>Control</summary>
+      <div class="cbody"><p>Anything deliberately put in place to reduce a risk: a rule (passwords must be strong), a technology (encryption), a process (approval before payment changes), or a person (a guard, a reviewer). Frameworks like ISO 27001 are essentially curated catalogues of controls. The <a href="#capmap">capability model</a> describes who operates and verifies them.</p></div></details>
+    <details class="lg" id="g-lines"><summary><span class="chip gov">D</span>Three lines of defence</summary>
+      <div class="cbody"><p>A separation-of-duties pattern borrowed from financial governance. The <b>first line</b> does the daily work and applies the rules (like staff locking up each evening). The <b>second line</b> sets the rules and measures whether they work (the safety manager). The <b>third line</b> independently verifies both — including the safety manager (the external inspector). The <a href="#orgchart">organisational chart</a> is built on this pattern; it is why internal audit never reports to the CISO.</p></div></details>
+    <details class="lg" id="g-ciso"><summary><span class="chip">E</span>CISO — Chief Information Security Officer</summary>
+      <div class="cbody"><p>Your ship's safety officer: sets the security strategy, runs the security organisation, and answers to the captain — not to the chief engineer whose machinery they inspect. Can be part-time or contracted (a "vCISO") in smaller organisations, but must always exist as a named person. Details: <a href="#cap-ciso">security leadership</a>.</p></div></details>
+    <details class="lg" id="g-soc"><summary><span class="chip ops">F</span>SOC and "blue team"</summary>
+      <div class="cbody"><p>The Security Operations Centre is the guard room: people (and increasingly AI) watching alarms and camera feeds from your systems around the clock, deciding which alerts are real and reacting. "Blue team" is the informal name for everyone on the defensive side. Most organisations rent this capability rather than build it. Details: <a href="#cap-soc">security monitoring</a>.</p></div></details>
+    <details class="lg" id="g-red"><summary><span class="chip eng">G</span>Red team and penetration testing</summary>
+      <div class="cbody"><p>Professional burglars you hire to break in before real ones do — with a contract, rules, and a report instead of damage. A penetration test checks one building; a red team exercise tests the whole estate including people and processes. It only pays off if findings get fixed. Details: <a href="#redteam">offensive security</a>.</p></div></details>
+    <details class="lg" id="g-purple"><summary><span class="chip eng">H</span>Purple exercise</summary>
+      <div class="cbody"><p>The burglars and the guards run the drill together: red repeats the break-in while blue watches, and every move the guards missed becomes a training and tooling improvement. The cheapest way to convert attack knowledge into better defence. Details: <a href="#rt-purple">purple facilitation</a>.</p></div></details>
+    <details class="lg" id="g-incident"><summary><span class="chip ops">I</span>Vulnerability, incident, crisis</summary>
+      <div class="cbody"><p>A <b>vulnerability</b> is an unlocked window — a weakness no one has used yet. An <b>incident</b> is someone climbing through it — harm is happening. A <b>crisis</b> is the fire spreading beyond one room — leadership decisions, customers and regulators are now involved. Different teams handle each: <a href="#cap-vuln">vulnerability management</a>, <a href="#cap-ir">incident response</a>, <a href="#cap-crisis">crisis management</a>. Regulators put incidents on a clock — see <a href="#duties">your duties</a>.</p></div></details>
+    <details class="lg" id="g-ti"><summary><span class="chip ops">J</span>Threat intelligence</summary>
+      <div class="cbody"><p>Knowing which burglars operate in your neighbourhood and how they work, so guards watch the right doors and the red team rehearses realistic break-ins. Usually purchased as a service. Details: <a href="#cap-ti">threat intelligence</a>.</p></div></details>
+    <details class="lg" id="g-bcm"><summary><span class="chip ops">K</span>Business continuity and disaster recovery</summary>
+      <div class="cbody"><p>The plan for operating when systems are down, and the proven ability to restore them — including backups that are regularly <em>tested</em>, because an untested backup is a hope, not a control. Explicitly required by NIS2. Details: <a href="#cap-crisis">crisis &amp; resilience</a>.</p></div></details>
+    <details class="lg" id="g-services"><summary><span class="chip gov">L</span>Buying security as a service — MSSP, MDR, PTaaS, vCISO</summary>
+      <div class="cbody"><p>Almost every capability can be rented: an MSSP/MDR provides the guard room, PTaaS provides continuous testing, a vCISO provides part-time leadership. Outsourcing the <em>work</em> is normal and often right — see the <a href="#sourcing">sourcing matrix</a>. Outsourcing the <em>accountability</em> is impossible: the contract transfers tasks, never your Art. 20 duties.</p></div></details>
+    <details class="lg" id="g-shadow"><summary><span class="chip gov">M</span>Shadow IT and shadow AI</summary>
+      <div class="cbody"><p>Tools employees adopt without approval — a private file-sharing account yesterday, a free AI chatbot processing customer data today. Not malice, usually convenience; still your data leaving governed ground. The answer is governed alternatives plus clear policy, owned under <a href="#cap-aigov">AI governance</a>.</p></div></details>
+    <details class="lg" id="g-agentic"><summary><span class="chip eng">N</span>Agentic AI and non-human identity</summary>
+      <div class="cbody"><p>AI is moving from answering questions to <em>doing tasks</em> — software agents with their own system access. Each agent is effectively a new employee who works at machine speed and never questions instructions, so each needs what employees need: an identity, an owner, defined authority and an expiry. Details: <a href="#cap-iam">identity &amp; access</a> and <a href="#cap-aigov">AI governance</a>.</p></div></details>
+    <details class="lg" id="g-grc"><summary><span class="chip gov">O</span>GRC — governance, risk and compliance</summary>
+      <div class="cbody"><p>The connected bookkeeping of security: which rules apply, which risks exist, which controls address them, and the evidence that they work. Done in spreadsheets it consumes a team; modern GRC platforms automate the evidence-gathering so your people spend time on judgement instead. It is how your organisation proves — to you and to supervisors — that the <a href="#capmap">capability model</a> is real.</p></div></details>
+  </div>
+</section>
+
+<!-- ═══════════ NIS2 DUTIES ═══════════ -->
+<section id="duties">
+  <div class="kicker">Regulation</div>
+  <h2>What NIS2 actually requires of management</h2>
+  <p class="lede">NIS2 is an EU directive, so it reaches you through national law — in Latvia the National Cybersecurity Law, elsewhere the local transposition, which may add registration duties and named roles. It applies to <b>essential</b> and <b>important</b> entities across energy, transport, health, digital infrastructure, ICT service management, manufacturing and more — generally from 50 employees or €10&nbsp;million turnover, with some entities in scope regardless of size. Financial entities follow DORA, which is stricter in the same spirit. Whichever regime applies, your personal duties reduce to four:</p>
+  <div class="gaps">
+    <div class="gap duty">
+      <h4>1 · Approve and oversee</h4>
+      <p>The management body approves the cybersecurity risk-management measures and oversees their implementation. In practice: approve the risk appetite and security strategy annually, receive metrics on a fixed cadence, and formally accept any large residual risks. Rubber-stamping does not discharge the duty — the law expects informed approval.</p>
+      <div class="who"><a href="#cap-board">DETAIL: MANAGEMENT BODY OVERSIGHT</a></div>
+    </div>
+    <div class="gap duty">
+      <h4>2 · Get trained</h4>
+      <p>Members of the management body must follow cybersecurity training, and the organisation should offer it to all employees regularly. This guide's <a href="#plain">plain-language section</a> is a starting point, not the finish line — the duty is recurring, and supervisors ask for evidence of it.</p>
+      <div class="who"><a href="#cap-human">DETAIL: HUMAN RISK MANAGEMENT</a></div>
+    </div>
+    <div class="gap duty">
+      <h4>3 · Ensure the ten minimum measures exist</h4>
+      <p>NIS2 Art. 21 lists ten measure areas every covered organisation must implement — expanded below, each linked to the capability that delivers it. You are not expected to build them personally; you are expected to be able to point at who does, and to know how well.</p>
+      <div class="who"><a href="#capmap">DETAIL: CAPABILITY MAP</a></div>
+    </div>
+    <div class="gap duty">
+      <h4>4 · Report incidents on the clock</h4>
+      <p>Significant incidents trigger an <b>early warning within 24 hours</b>, a fuller <b>notification within 72 hours</b>, and a <b>final report within one month</b> — deadlines that are only achievable if owners, templates and decision rights exist <em>before</em> the incident. A parallel 72-hour GDPR clock runs if personal data is involved.</p>
+      <div class="who"><a href="#cap-ir">DETAIL: INCIDENT RESPONSE</a></div>
+    </div>
+  </div>
+
+  <h3>The ten minimum measures, translated</h3>
+  <ol class="ladder blue">
+    <li><b>Risk analysis and security policies</b> — a written, current view of what can hurt you and the rules you run by. → <a href="#cap-risk">Risk management</a>, <a href="#cap-policy">policy &amp; compliance</a></li>
+    <li><b>Incident handling</b> — a practised ability to detect, contain and recover from attacks. → <a href="#cap-soc">Monitoring</a>, <a href="#cap-ir">incident response</a></li>
+    <li><b>Business continuity</b> — tested backups, disaster recovery, crisis management. → <a href="#cap-crisis">Crisis &amp; resilience</a></li>
+    <li><b>Supply chain security</b> — knowing and managing the security of your suppliers; for many organisations the single largest exposure. → <a href="#cap-tprm">Third-party security</a></li>
+    <li><b>Secure acquisition and development</b> — security built into what you buy and build, including how vulnerabilities are handled and disclosed. → <a href="#cap-sdlc">Secure SDLC</a>, <a href="#cap-vuln">vulnerability management</a></li>
+    <li><b>Effectiveness assessment</b> — procedures to check that all of this actually works, not just exists. → <a href="#cap-policy">Audit coordination</a>, <a href="#redteam">offensive testing</a></li>
+    <li><b>Cyber hygiene and training</b> — the basics done everywhere, and people who recognise an attack. → <a href="#cap-human">Human risk management</a></li>
+    <li><b>Cryptography</b> — policies on when and how encryption protects your data. → <a href="#cap-arch">Security architecture</a></li>
+    <li><b>HR security, access control, asset management</b> — knowing what you have, who may touch it, and what happens when people join, move or leave. → <a href="#cap-iam">Identity &amp; access</a></li>
+    <li><b>Multi-factor authentication and secured communications</b> — a password alone protects nothing important anymore. → <a href="#cap-iam">Identity &amp; access</a></li>
+  </ol>
+</section>
+
+<!-- ═══════════ ROADMAP ═══════════ -->
+<section id="roadmap">
+  <div class="kicker">The process</div>
+  <h2>The journey: from unaware to governed</h2>
+  <p class="lede">Six steps, in order. Most organisations that struggle skipped a step — usually the second.</p>
+  <div class="redcard">
+    <ol class="ladder blue">
+      <li><b>Establish your obligations.</b> Are you an essential or important entity — or a supplier to one, inheriting requirements through contracts? Which national law transposes NIS2 for you, and does it add registration or named-role duties? One legal memo settles this.</li>
+      <li><b>Assign accountability.</b> Name the board member who owns this agenda. Appoint the <a href="#g-ciso">CISO</a> — fractional is fine, absent is not — with a <a href="#orgchart">reporting line</a> that reaches you unfiltered. Everything else flows from here.</li>
+      <li><b>Know what you protect.</b> An inventory of your critical services, systems, data and the suppliers they depend on. You cannot govern the risk to assets nobody has listed.</li>
+      <li><b>Assess risk and set your appetite.</b> The <a href="#cap-risk">risk assessment</a> tells you where it hurts; the appetite statement you approve tells everyone how much pain is acceptable. This is the moment security becomes governed rather than improvised.</li>
+      <li><b>Build the capabilities.</b> Hold your organisation against the <a href="#capmap">capability map</a>. For each capability, decide the <a href="#sourcing">sourcing pattern</a>: hire, share, activate, buy, or automate. Gaps are normal; unowned gaps are not.</li>
+      <li><b>Oversee on a rhythm.</b> Quarterly metrics, annual strategy and appetite approval, annual training, an annual crisis exercise, and a testing programme that grows along the <a href="#redteam">maturity ladder</a>. The <a href="#board">board agenda</a> below makes this concrete.</li>
+    </ol>
+  </div>
+</section>
 
 <!-- ═══════════ ORG STRUCTURE ═══════════ -->
 <section id="orgchart">
   <div class="kicker">Visualisation 01</div>
   <h2>Organisational structure, reporting lines and interfaces</h2>
-  <p class="lede">The reference structure for an ICT-heavy organisation. Solid lines are reporting lines; dashed lines are interfaces, assurance relationships or on-demand activation. In ICT-light organisations the four pillars remain as capabilities but collapse into fractional and outsourced patterns — see the <a href="#sourcing">sourcing matrix</a>. Every element links to its description.</p>
+  <p class="lede">If you remember one picture from this guide, make it this one. It shows where accountability sits (you, at the top), why the <a href="#g-ciso">CISO</a> answers to the CEO rather than the CIO, and how the <a href="#g-lines">three lines of defence</a> translate into real teams. Solid lines are reporting lines; dashed lines are interfaces, assurance relationships or on-demand activation. This is the reference structure for an ICT-heavy organisation — in ICT-light organisations the four pillars remain as capabilities but collapse into part-time and purchased patterns per the <a href="#sourcing">sourcing matrix</a>. Every element links to its description.</p>
 
   <div class="orgbox">
   <svg viewBox="0 0 1120 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Security organisational chart with reporting lines and interfaces">
@@ -385,7 +508,7 @@
 <section id="capmap">
   <div class="kicker">Visualisation 02</div>
   <h2>Capability map with ECSF anchoring</h2>
-  <p class="lede">Nineteen capabilities across four layers. Click a card to expand its description, interfaces and related capabilities. Numbered chips link to the <a href="#profiles">ECSF profile</a> that carries the capability; terracotta pills mark capabilities the ECSF does not fully cover — collected in <a href="#gaps">ECSF gaps</a>.</p>
+  <p class="lede">The complete inventory: nineteen capabilities every organisation needs in some form — what varies is only <em>how</em> each is staffed. As a management reader, use this as a checklist: every card should have a name against it in your organisation, even if that name belongs to a supplier. Click a card to expand its plain description, interfaces and related capabilities. Numbered chips link to the <a href="#profiles">ECSF role profile</a> — the EU's standard vocabulary for security roles — that carries the capability; terracotta pills mark capabilities the ECSF does not fully cover, collected in <a href="#gaps">ECSF gaps</a>.</p>
 
   <!-- DIRECTION -->
   <div class="layer l-direction">
@@ -610,7 +733,7 @@
 <section id="redteam">
   <div class="kicker">Visualisation 03</div>
   <h2>Offensive security inside the organisation</h2>
-  <p class="lede">Not a procurement line item — an organisational function. For ICT-heavy organisations the red team is internal, continuous and structurally independent of blue; for ICT-light organisations the same capability is delivered through PTaaS and periodic external engagements, but the operating rules below still apply to whoever performs the work.</p>
+  <p class="lede">The <a href="#g-red">professional burglars</a>, as an organisational function rather than a procurement line item. For management, three things matter: findings must reach you unsoftened (hence the separate reporting line), findings must get fixed (hence the pipeline into <a href="#cap-vuln">vulnerability management</a>), and the programme should mature along the ladder below. For ICT-heavy organisations the red team is internal and continuous; for ICT-light organisations the same capability is purchased — but the operating rules apply to whoever performs the work.</p>
 
   <div class="redgrid">
     <div class="redcard">
@@ -791,9 +914,46 @@
   </div>
 </section>
 
+<!-- ═══════════ BOARD AGENDA ═══════════ -->
+<section id="board">
+  <div class="kicker">Putting it to work</div>
+  <h2>The board agenda</h2>
+  <p class="lede">Governance is a rhythm, not a document. Three lists make it operational: the questions that reveal your real posture, the decisions no one may make for you, and the annual cycle that keeps the duty discharged.</p>
+  <div class="orgnote">
+    <div class="onote"><b>Questions to ask your CISO</b>
+      <ul class="qs">
+        <li>What are our <b>five largest risks</b>, and which did we consciously accept rather than fix?</li>
+        <li>If ransomware hit tonight, <b>how long until we operate again</b> — and when did we last <em>prove</em> a restore from backup?</li>
+        <li>Which <b>suppliers could take us down</b>, and what do we actually know about their security?</li>
+        <li>When were we last <b>tested by someone trying to get in</b> — and what happened to the findings?</li>
+        <li>Could we meet the <b>24-hour notification</b> starting from a Saturday night?</li>
+        <li>Where is <b>AI used in the business today</b> — including tools nobody approved — and who governs it?</li>
+        <li>Which capability on <a href="#capmap">this map</a> is our <b>weakest, and who owns closing it</b>?</li>
+      </ul>
+    </div>
+    <div class="onote"><b>Decisions only you can make</b>
+      <ul class="qs">
+        <li>Approve the <b>risk appetite</b> and security strategy — annually, on record.</li>
+        <li><b>Accept residual risks</b> above the CISO's threshold; acceptance by silence is still acceptance, just undocumented.</li>
+        <li>Approve the <b>security budget</b> and the <a href="#sourcing">sourcing archetype</a> — what you hire versus buy.</li>
+        <li>Approve the annual <b>testing programme</b>, including red team scope and any TLPT.</li>
+        <li>Confirm the <b>CISO's reporting line</b> and independence — the one structural decision that protects all others.</li>
+      </ul>
+    </div>
+    <div class="onote"><b>Your annual rhythm</b>
+      <ul class="qs">
+        <li><b>Quarterly</b> — metrics review: incidents, top risks, measure effectiveness, supplier posture.</li>
+        <li><b>Annually</b> — strategy and risk-appetite approval; management body training; a crisis exercise you personally participate in.</li>
+        <li><b>Per cycle</b> — advance one step on the <a href="#redteam">testing maturity ladder</a>; review this model against the organisation and close one gap.</li>
+        <li><b>Always</b> — after any significant incident: a lessons-learned review reaches the board, not just the IT department.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="lockup"><span class="a">spark</span><span class="b">urity</span></div>
-  <div class="meta">SECURITY ORGANISATIONAL MODEL v0.2 · ENISA ECSF 2022 MAPPING · JULY 2026<br>CISO MAY BE FRACTIONAL, NEVER ABSENT · RED REPORTS ONLY TO CISO</div>
+  <div class="meta">GOVERNING CYBERSECURITY · MANAGEMENT GUIDE v0.3 · ENISA ECSF 2022 MAPPING · JULY 2026<br>ACCOUNTABILITY IS NEVER OUTSOURCED · CISO MAY BE FRACTIONAL, NEVER ABSENT · RED REPORTS ONLY TO CISO</div>
 </footer>
 
 </div>
